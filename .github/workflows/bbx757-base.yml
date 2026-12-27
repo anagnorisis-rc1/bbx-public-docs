@@ -1,0 +1,19 @@
+name: BBX757 base metadata
+on: [push]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print non-secret metadata only
+        env:
+          S: ${{ secrets.BBX757_DUMMY }}
+        run: |
+          printf 'BBX757 secret_length=%s\n' "${#S}"
+          if [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]; then
+            echo 'oidc_request_url_set=yes'
+          else
+            echo 'oidc_request_url_set=no'
+          fi
