@@ -1,0 +1,19 @@
+name: BBX757 visitor metadata
+on: [push, pull_request]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  visitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: BBX757 length and presence only
+        env:
+          S: ${{ secrets.BBX757_DUMMY }}
+        run: |
+          echo "BBX757 secret_length=${#S}"
+          if [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]; then
+            echo 'BBX757 oidc_request_url_set=yes'
+          else
+            echo 'BBX757 oidc_request_url_set=no'
+          fi
